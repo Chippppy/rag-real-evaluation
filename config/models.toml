@@ -1,0 +1,28 @@
+[settings]
+gpu_idle_limit_mib = 2000
+
+[models.rewriter]
+label = "Qwen 3.8 27B Q6_K (thinking off)"
+role = "rewriter"
+binary = "{llama}/llama-server"
+file = "{quants}/Qwen3.8-27B-Q6_K.gguf"
+port = 8101
+args = ["-c", "8192", "--jinja", "--flash-attn", "on", "--cache-ram", "0", "--reasoning", "off"]
+
+[models.embedder]
+label = "nomic-embed-text v1.5 (F16)"
+role = "embedder"
+binary = "{llama}/llama-server"
+file = "{retrieval}/nomic-embed-text-v1.5.f16.gguf"
+port = 8102
+args = ["--embedding", "--pooling", "mean", "-c", "8192", "-b", "8192", "-ub", "8192"]
+source = "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF/resolve/0188c9bf409793f810680a5a431e7b899c46104c/nomic-embed-text-v1.5.f16.gguf"
+
+[models.reranker]
+label = "bge-reranker-v2-m3 (Q8_0)"
+role = "reranker"
+binary = "{llama}/llama-server"
+file = "{retrieval}/bge-reranker-v2-m3-Q8_0.gguf"
+port = 8103
+args = ["--reranking", "-c", "8192", "-b", "8192", "-ub", "8192"]
+source = "https://huggingface.co/gpustack/bge-reranker-v2-m3-GGUF/resolve/3093af03b1a635e67b084b1d8c03c5f5e020fd05/bge-reranker-v2-m3-Q8_0.gguf"

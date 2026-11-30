@@ -1,0 +1,503 @@
+# Written as JSON, which is valid YAML. Quotes are copied from corpus/mcp.
+[
+ {
+  "id": "q01",
+  "question": "Which side has to start the initialization handshake, and with what request?",
+  "gold": [
+   {
+    "document": "spec/basic/lifecycle.md",
+    "quote": "The client **MUST** initiate this phase by sending an `initialize` request"
+   }
+  ]
+ },
+ {
+  "id": "q02",
+  "question": "What happens if the server does not support the protocol version the client asked for?",
+  "gold": [
+   {
+    "document": "spec/basic/lifecycle.md",
+    "quote": "Otherwise, the server **MUST** respond with another protocol version it\nsupports."
+   }
+  ]
+ },
+ {
+  "id": "q03",
+  "question": "How should a client shut down a local server process that it launched?",
+  "gold": [
+   {
+    "document": "spec/basic/lifecycle.md",
+    "quote": "Waiting for the server to exit, or sending `SIGTERM` if the server does not exit"
+   }
+  ]
+ },
+ {
+  "id": "q04",
+  "question": "Can a progress update extend how long I wait for a response?",
+  "gold": [
+   {
+    "document": "spec/basic/lifecycle.md",
+    "quote": "Implementations **MAY** choose to reset the timeout clock when receiving a"
+   }
+  ]
+ },
+ {
+  "id": "q05",
+  "question": "How are messages separated when talking to a server over standard input and output?",
+  "gold": [
+   {
+    "document": "spec/basic/transports.md",
+    "quote": "Messages are delimited by newlines, and **MUST NOT** contain embedded newlines."
+   }
+  ]
+ },
+ {
+  "id": "q06",
+  "question": "May a server print debugging text to standard error?",
+  "gold": [
+   {
+    "document": "spec/basic/transports.md",
+    "quote": "The server **MAY** write UTF-8 strings to its standard error (`stderr`)"
+   }
+  ]
+ },
+ {
+  "id": "q07",
+  "question": "What protects a locally running HTTP server from DNS rebinding?",
+  "gold": [
+   {
+    "document": "spec/basic/transports.md",
+    "quote": "Servers **MUST** validate the `Origin` header on all incoming connections to prevent DNS rebinding attacks"
+   }
+  ]
+ },
+ {
+  "id": "q08",
+  "question": "What status code should come back when a posted notification is accepted?",
+  "gold": [
+   {
+    "document": "spec/basic/transports.md",
+    "quote": "the server **MUST** return HTTP status code 202"
+   }
+  ]
+ },
+ {
+  "id": "q09",
+  "question": "How does a client resume a dropped event stream?",
+  "gold": [
+   {
+    "document": "spec/basic/transports.md",
+    "quote": "it **SHOULD** issue an HTTP GET to the MCP endpoint,"
+   }
+  ]
+ },
+ {
+  "id": "q10",
+  "question": "What must a client do after getting a 404 for a request that carried a session ID?",
+  "gold": [
+   {
+    "document": "spec/basic/transports.md",
+    "quote": "it **MUST** start a new session by sending a new `InitializeRequest`"
+   }
+  ]
+ },
+ {
+  "id": "q11",
+  "question": "Which protocol version should a server assume when the HTTP version header is missing?",
+  "gold": [
+   {
+    "document": "spec/basic/transports.md",
+    "quote": "the server **SHOULD** assume protocol\nversion `2025-03-26`."
+   }
+  ]
+ },
+ {
+  "id": "q12",
+  "question": "Should clients trust the hints a tool gives about its own behaviour?",
+  "gold": [
+   {
+    "document": "spec/server/tools.md",
+    "quote": "clients **MUST** consider tool annotations to\n  be untrusted unless they come from trusted servers."
+   }
+  ]
+ },
+ {
+  "id": "q13",
+  "question": "How long may a tool's name be?",
+  "gold": [
+   {
+    "document": "spec/server/tools.md",
+    "quote": "Tool names **SHOULD** be between 1 and 128 characters in length (inclusive)."
+   }
+  ]
+ },
+ {
+  "id": "q14",
+  "question": "How should I declare the input schema of a tool that takes no arguments?",
+  "gold": [
+   {
+    "document": "spec/server/tools.md",
+    "quote": "`{ \"type\": \"object\", \"additionalProperties\": false }` - **Recommended**"
+   }
+  ]
+ },
+ {
+  "id": "q15",
+  "question": "Which JSON Schema dialect applies if a tool schema does not name one?",
+  "gold": [
+   {
+    "document": "spec/server/tools.md",
+    "quote": "Defaults to 2020-12 if no `$schema` field is present\n  - **MUST** be a valid JSON Schema object"
+   }
+  ]
+ },
+ {
+  "id": "q16",
+  "question": "Should a person be able to refuse a tool invocation?",
+  "gold": [
+   {
+    "document": "spec/server/tools.md",
+    "quote": "be a human in the loop with the ability to deny tool invocations."
+   }
+  ]
+ },
+ {
+  "id": "q17",
+  "question": "Who decides how resources are brought into the model's context?",
+  "gold": [
+   {
+    "document": "spec/server/resources.md",
+    "quote": "Resources in MCP are designed to be **application-driven**"
+   }
+  ]
+ },
+ {
+  "id": "q18",
+  "question": "What does the priority annotation on a resource mean?",
+  "gold": [
+   {
+    "document": "spec/server/resources.md",
+    "quote": "A number from 0.0 to 1.0 indicating the importance of this resource."
+   }
+  ]
+ },
+ {
+  "id": "q19",
+  "question": "Are prompt templates meant to be chosen by the model or by the person?",
+  "gold": [
+   {
+    "document": "spec/server/prompts.md",
+    "quote": "Prompts are designed to be **user-controlled**"
+   }
+  ]
+ },
+ {
+  "id": "q20",
+  "question": "Can a client assume every page of a list response has the same number of items?",
+  "gold": [
+   {
+    "document": "spec/server/utilities/pagination.md",
+    "quote": "clients **MUST NOT** assume a fixed page\n  size"
+   }
+  ]
+ },
+ {
+  "id": "q21",
+  "question": "What error should an invalid pagination cursor produce?",
+  "gold": [
+   {
+    "document": "spec/server/utilities/pagination.md",
+    "quote": "Invalid cursors **SHOULD** result in an error with code -32602 (Invalid params)."
+   }
+  ]
+ },
+ {
+  "id": "q22",
+  "question": "How does one side check that the connection is still alive?",
+  "gold": [
+   {
+    "document": "spec/basic/utilities/ping.md",
+    "quote": "the client or server can initiate a ping by sending a `ping` request."
+   }
+  ]
+ },
+ {
+  "id": "q23",
+  "question": "Is it allowed to cancel the very first handshake request?",
+  "gold": [
+   {
+    "document": "spec/basic/utilities/cancellation.md",
+    "quote": "The `initialize` request **MUST NOT** be cancelled by clients"
+   }
+  ]
+ },
+ {
+  "id": "q24",
+  "question": "What should the canceller do if an answer still turns up after cancelling?",
+  "gold": [
+   {
+    "document": "spec/basic/utilities/cancellation.md",
+    "quote": "The sender of the cancellation notification **SHOULD** ignore any response to the\n   request that arrives afterward"
+   }
+  ]
+ },
+ {
+  "id": "q25",
+  "question": "What types can the token used to track progress be?",
+  "gold": [
+   {
+    "document": "spec/basic/utilities/progress.md",
+    "quote": "Progress tokens **MUST** be a string or integer value"
+   }
+  ]
+ },
+ {
+  "id": "q26",
+  "question": "Which kind of URI must a root be?",
+  "gold": [
+   {
+    "document": "spec/client/roots.md",
+    "quote": "This **MUST** be a `file://` URI in the current"
+   }
+  ]
+ },
+ {
+  "id": "q27",
+  "question": "What security duties does a client have when exposing directories to a server?",
+  "gold": [
+   {
+    "document": "spec/client/roots.md",
+    "quote": "Validate all root URIs to prevent path traversal"
+   }
+  ]
+ },
+ {
+  "id": "q28",
+  "question": "Does a server need its own model API key to get completions through the client?",
+  "gold": [
+   {
+    "document": "spec/client/sampling.md",
+    "quote": "enabling servers to leverage AI capabilities\u2014with no server API keys necessary."
+   }
+  ]
+ },
+ {
+  "id": "q29",
+  "question": "Under what condition may a server send a model request that includes tools?",
+  "gold": [
+   {
+    "document": "spec/client/sampling.md",
+    "quote": "Servers **MUST NOT** send tool-enabled sampling requests to Clients that have not declared support"
+   }
+  ]
+ },
+ {
+  "id": "q30",
+  "question": "Can a server ask the user for their password using a form?",
+  "gold": [
+   {
+    "document": "spec/client/elicitation.md",
+    "quote": "Servers **MUST NOT** use form mode elicitation to request sensitive information"
+   }
+  ]
+ },
+ {
+  "id": "q31",
+  "question": "What does an empty elicitation capability object mean?",
+  "gold": [
+   {
+    "document": "spec/client/elicitation.md",
+    "quote": "an empty capabilities object is equivalent to declaring support for `form` mode only"
+   }
+  ]
+ },
+ {
+  "id": "q32",
+  "question": "What severity scheme do server log messages follow?",
+  "gold": [
+   {
+    "document": "spec/server/utilities/logging.md",
+    "quote": "The protocol follows the standard syslog severity levels specified in"
+   }
+  ]
+ },
+ {
+  "id": "q33",
+  "question": "What must never appear in log messages sent to the client?",
+  "gold": [
+   {
+    "document": "spec/server/utilities/logging.md",
+    "quote": "Log messages **MUST NOT** contain:"
+   }
+  ]
+ },
+ {
+  "id": "q34",
+  "question": "How many autocomplete suggestions can one response hold?",
+  "gold": [
+   {
+    "document": "spec/server/utilities/completion.md",
+    "quote": "Maximum 100 items per response"
+   }
+  ]
+ },
+ {
+  "id": "q35",
+  "question": "Are long-running tasks a stable part of the protocol?",
+  "gold": [
+   {
+    "document": "spec/basic/utilities/tasks.md",
+    "quote": "currently considered **experimental**"
+   }
+  ]
+ },
+ {
+  "id": "q36",
+  "question": "Should a server using standard input and output follow the OAuth flow?",
+  "gold": [
+   {
+    "document": "spec/basic/authorization.md",
+    "quote": "Implementations using an STDIO transport **SHOULD NOT** follow this specification"
+   }
+  ]
+ },
+ {
+  "id": "q37",
+  "question": "Is supporting authorization mandatory for an MCP implementation?",
+  "gold": [
+   {
+    "document": "spec/basic/authorization.md",
+    "quote": "Authorization is **OPTIONAL** for MCP implementations."
+   }
+  ]
+ },
+ {
+  "id": "q38",
+  "question": "Which metadata standard must servers implement so clients can find the authorization server?",
+  "gold": [
+   {
+    "document": "spec/basic/authorization.md",
+    "quote": "MCP servers **MUST** implement OAuth 2.0 Protected Resource Metadata"
+   }
+  ]
+ },
+ {
+  "id": "q39",
+  "question": "May a server accept a token that was issued for some other service?",
+  "gold": [
+   {
+    "document": "docs/tutorials/security/security_best_practices.md",
+    "quote": "MCP servers **MUST NOT** accept any tokens that were not explicitly"
+   }
+  ]
+ },
+ {
+  "id": "q40",
+  "question": "Can session identifiers be used to authenticate users?",
+  "gold": [
+   {
+    "document": "docs/tutorials/security/security_best_practices.md",
+    "quote": "MCP Servers **MUST NOT** use sessions for authentication."
+   }
+  ]
+ },
+ {
+  "id": "q41",
+  "question": "What URL schemes should a client refuse when opening an authorization link?",
+  "gold": [
+   {
+    "document": "docs/tutorials/security/security_best_practices.md",
+    "quote": "**MUST** reject `javascript:`, `data:`, `file:`, `vbscript:`, and other potentially dangerous schemes"
+   }
+  ]
+ },
+ {
+  "id": "q42",
+  "question": "Why should a client avoid opening links through a command shell?",
+  "gold": [
+   {
+    "document": "docs/tutorials/security/security_best_practices.md",
+    "quote": "**MUST NOT** use shell commands (e.g., `cmd.exe`, `sh`, PowerShell) to open URLs"
+   }
+  ]
+ },
+ {
+  "id": "q43",
+  "question": "How many connections does a host application keep when it uses several servers?",
+  "gold": [
+   {
+    "document": "docs/learn/architecture.md",
+    "quote": "The MCP host accomplishes this by creating one MCP client for each MCP server."
+   }
+  ]
+ },
+ {
+  "id": "q44",
+  "question": "What format are protocol version identifiers written in?",
+  "gold": [
+   {
+    "document": "docs/learn/versioning.md",
+    "quote": "string-based version identifiers following the format\n`YYYY-MM-DD`"
+   }
+  ]
+ },
+ {
+  "id": "q45",
+  "question": "How long does a deprecated feature stay in the specification before it can be removed?",
+  "gold": [
+   {
+    "document": "docs/learn/versioning.md",
+    "quote": "remain in the specification for at least twelve months"
+   }
+  ]
+ },
+ {
+  "id": "q46",
+  "question": "On what basis are the official SDKs ranked into tiers?",
+  "gold": [
+   {
+    "document": "docs/sdk.md",
+    "quote": "SDKs are classified into tiers based on feature completeness, protocol support, and maintenance commitment."
+   }
+  ]
+ },
+ {
+  "id": "q47",
+  "question": "Why does my local server break if it writes log lines to standard output?",
+  "gold": [
+   {
+    "document": "docs/tools/debugging.md",
+    "quote": "Local MCP servers should not log messages to stdout (standard out), as this\nwill interfere with protocol operation."
+   }
+  ]
+ },
+ {
+  "id": "q48",
+  "question": "My server cannot find its files when launched from the client. What should I check?",
+  "gold": [
+   {
+    "document": "docs/tools/debugging.md",
+    "quote": "The working directory for servers launched via the client's config may be\n  undefined"
+   }
+  ]
+ },
+ {
+  "id": "q49",
+  "question": "What runtime do I need installed before connecting the filesystem server?",
+  "gold": [
+   {
+    "document": "docs/develop/connect-local-servers.md",
+    "quote": "The Filesystem Server and many other MCP servers require Node.js to run."
+   }
+  ]
+ },
+ {
+  "id": "q50",
+  "question": "How can I try out a server interactively without installing a testing tool?",
+  "gold": [
+   {
+    "document": "docs/tools/inspector.md",
+    "quote": "The Inspector runs directly through `npx` without requiring installation"
+   }
+  ]
+ }
+]

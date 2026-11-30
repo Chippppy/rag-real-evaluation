@@ -1,0 +1,4 @@
+# Copy to config/paths.local.toml (ignored by git) and point at your files.
+llama = "~/llama.cpp/build/bin"   # directory containing llama-server
+quants = "~/models"               # the rewriter model
+retrieval = "./models"            # embedding and reranking models (see config/models.toml)
