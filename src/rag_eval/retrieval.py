@@ -36,6 +36,9 @@ STEPS = (
 # Reference points, outside the cumulative sequence.
 REFERENCES = (
     Step("lexical-only", "Full-text search alone", chunking="structure", dense=False, lexical=True),
+    # Added after the first run, to see whether the reranker needs the full-text candidates.
+    Step("rerank-dense", "Rerank embedding candidates only (added after the first results)", chunking="structure",
+         rerank=True),
 )
 
 

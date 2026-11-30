@@ -64,7 +64,7 @@ authenticated identity.
 
 ## Limitations
 
-- One small corpus (about 535,000 characters) on one subject. Rankings may differ elsewhere.
+- One small corpus (about 577,000 characters) on one subject. Rankings may differ elsewhere.
 - The questions and gold passages were written by the same author as the pipeline, with the
   documents open, and have not been reviewed by anyone else. Wording close to the source
   favours full-text search.

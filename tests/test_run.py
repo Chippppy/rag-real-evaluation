@@ -25,7 +25,7 @@ def test_end_to_end(database_url, tmp_path):
     db.close()
 
     assert chunking["fixed"]["chunks"] > 100 and chunking["structure"]["chunks"] > 100
-    assert list(steps) == ["baseline", "structure", "hybrid", "rerank", "rewrite", "lexical-only"]
+    assert list(steps) == ["baseline", "structure", "hybrid", "rerank", "rewrite", "lexical-only", "rerank-dense"]
     for step in steps.values():
         assert len(step["questions"]) == 50
         for row in step["questions"]:
