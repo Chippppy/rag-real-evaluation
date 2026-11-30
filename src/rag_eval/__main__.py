@@ -16,7 +16,16 @@ from .evaluate import environment, evaluate, index, save
 from .models import QUERY_PREFIX, Embedder, Reranker, Rewriter
 from .questions import load_questions
 from .retrieval import STEPS, retrieve
-from .server import gpu_memory_mib, new_alias, nvidia_smi, port_is_free, start_server, stop_server, wait_healthy
+from .server import (
+    gpu_memory_mib,
+    new_alias,
+    nvidia_smi,
+    port_is_free,
+    start_server,
+    stop_cleanly_on_signals,
+    stop_server,
+    wait_healthy,
+)
 
 DEFAULT_DATABASE = "postgresql://postgres:postgres@127.0.0.1:55432/rag"
 CLIENTS = {"embedder": Embedder, "reranker": Reranker, "rewriter": Rewriter}
@@ -122,6 +131,7 @@ def main() -> None:
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument("--database", default=os.environ.get("RAG_DATABASE_URL", DEFAULT_DATABASE))
     args = parser.parse_args()
+    stop_cleanly_on_signals()
     root = args.root.resolve()
     if args.action == "report":
         from .report import write_report  # imported late: needs matplotlib
