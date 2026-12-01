@@ -1,18 +1,14 @@
 # RAG with Real Evaluation
 
-*Which improvements to document search actually earn their shelf space?*
+## What is RAG?
 
----
+An AI model only knows what it learned in training. To answer questions about *your* documents, the relevant parts have to be found first and given to the model. This approach is called RAG (retrieval-augmented generation). If the wrong part is found, the answer is likely to be wrong too.
 
-## If you have never heard of RAG
+This project builds that search step and adds improvements one at a time. After each one, it checks the same fifty questions to see whether the section containing the answer is found.
 
-An AI model only knows what it was trained on. To answer questions about *your* documents, it first has to **find the right pages** and read them. That finding step is called retrieval, and the whole recipe is nicknamed RAG (retrieval-augmented generation). If the wrong page is fetched, the answer cannot be trusted, however clever the model.
+![Documents are split into sections, a first search picks likely ones, a reranker sorts them, and the top five are kept](docs/assets/retrieval-explainer.svg)
 
-Think of a librarian. First the documents are sorted into passages. A quick sweep pulls out a pile that looks promising, then a slower, careful read puts the best ones on top. This project adds those improvements one at a time and checks, on the same fifty questions, whether the page holding the answer actually turns up.
-
-![Documents cut into passages, a quick sweep, a careful second read, and the five best passages kept](docs/assets/retrieval-explainer.svg)
-
-## What earned its place
+## What helped
 
 Retrieval over the Model Context Protocol documentation, measured one change at a time:
 better chunking, hybrid search, reranking and query rewriting, each scored on the same 50
@@ -21,7 +17,7 @@ questions so that it is clear what actually helped.
 From [`results/main.json`](results/main.json). Every figure here is recalculated from that
 file by [`tests/test_findings.py`](tests/test_findings.py).
 
-- **Reranking made the difference.** Adding a cross-encoder took recall@5 from 0.68 to 0.88
+- **Adding a reranker helped the most.** Adding a cross-encoder took recall@5 from 0.68 to 0.88
   and MRR@10 from 0.527 to 0.739, with both intervals clear of zero. The median query went
   from 7 ms to 107 ms.
 - **Adding full-text search made results worse on its own.** Merging it with embedding
@@ -33,17 +29,17 @@ file by [`tests/test_findings.py`](tests/test_findings.py).
   the gain (0.64 to 0.76) is borderline: its interval reaches zero.
 - **Query rewriting improved ranking** (MRR@10 0.739 to 0.799) at 280 ms per query instead of
   107 ms. Its recall@5 gain, 0.88 to 0.92, is within noise.
-- **These scores are a floor.** The final pipeline "failed" three questions, and for all
+- **The real scores are probably a bit higher.** The final pipeline "failed" three questions, and for all
   three a passage near the top does answer the question; it just is not the single passage
   marked as correct. The scores are left as measured.
-- **The retrieval repeats.** A second complete run ([`results/repeat.json`](results/repeat.json))
+- **A second run found the same results.** A second complete run ([`results/repeat.json`](results/repeat.json))
   retrieved the same passages in the same order, for every question and step. Timings differ
   slightly between runs.
 
 With about fifteen comparisons and no correction for multiple testing, treat any single
 borderline result with caution.
 
-## The shelf and the questions
+## Documents and questions
 
 - **Corpus.** The MCP specification and guides, version 2025-11-25: 37 documents, copied at
   a fixed commit with [attribution](corpus/NOTICE.md).
@@ -51,7 +47,7 @@ borderline result with caution.
   retrieved chunk counts if it contains at least half of that passage, so different ways
   of chunking are judged against the same target.
 
-## One improvement at a time
+## The search steps
 
 | Step | Change |
 |---|---|
@@ -61,13 +57,13 @@ borderline result with caution.
 | `rerank` | Reorders the top 30 with a cross-encoder |
 | `rewrite` | Also searches with an LLM's rewording of the question |
 
-Two reference rows stand outside the sequence: full-text search alone, and reranking without
-full-text candidates (added after the first results).
+Two extra rows are included for comparison: full-text search on its own, and reranking without the
+full-text results (added after the first run).
 
-Longer chunks cover more text per result, which flatters recall at a fixed number of
+Longer chunks cover more text, which makes recall look better when you count a fixed number of
 results. The report therefore also gives recall within a fixed budget of 6,000 characters.
 
-## The ledger
+## Full results
 
 <!-- results:start -->
 Run `main`: 50 questions over 37 documents (577,183 characters) on NVIDIA GeForce RTX 5090. fixed: 592 chunks of 1,162 characters on average, structure: 758 chunks of 819 characters on average. Raw per-question results: `results/main.json`.
@@ -111,11 +107,11 @@ Mean per-question difference with a 95% paired bootstrap interval. `**` marks in
 | q50 | How can I try out a server interactively without installing a testing tool? | 0% | docs/tools/inspector.md | docs/develop/build-with-agent-skills.md, docs/tools/inspector.md, docs/develop/build-server.md |
 <!-- results:end -->
 
-## Visit the reading room
+## Running it
 
-![The demo: how often the right passage turned up after each improvement, then a live search showing the five best passages](docs/assets/rag-eval-demo.gif)
+![The demo: how often the right section was found after each improvement, then an example search](docs/assets/rag-eval-demo.gif)
 
-*Recorded from real commands; the charts and tables are drawn from what they produced. The search runs the embedding and reranking models locally.*
+*Made from the commands' real output. The search runs two models on your own machine.*
 
 Requires [uv](https://docs.astral.sh/uv/) and Docker.
 
@@ -133,7 +129,7 @@ make measure RUN=mine
 uv run rag-eval search "how do I cancel a request?"     # query the index
 ```
 
-## Private shelves
+## Keeping each user's data separate
 
 Rows carry a tenant, and Postgres row-level security limits a restricted role to public rows
 plus its own tenant's, for both search paths and for writes. [The tests](tests/test_database.py)
@@ -144,7 +140,7 @@ This protects against application queries that forget a filter. It does not prot
 a client that can choose its own tenant setting: the application must set it from an
 authenticated identity.
 
-## The small print
+## Limitations
 
 - One small corpus (about 577,000 characters) on one subject. Rankings may differ elsewhere.
 - The questions and gold passages were written by the AI coding agent that built the

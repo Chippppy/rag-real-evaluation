@@ -1,26 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" width="760" height="560" role="img" aria-labelledby="t d">
-<title id="t">How retrieval narrows a library to a few pages</title>
-<desc id="d">Documents are cut into passages. A quick search gathers likely passages, a careful second reader reorders them, and the best five are kept.</desc>
+<title id="t">How the document search works</title>
+<desc id="d">Documents are split into sections. A first search picks likely ones, a reranker sorts them, and the top five are kept.</desc>
 <rect width="760" height="560" fill="#13261f"/>
-<text x="380.0" y="44" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="700" fill="#ece4cb" text-anchor="middle" >Finding the right page, fast</text>
-<text x="380.0" y="72" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="400" fill="#a3b8ab" text-anchor="middle" >Like a librarian: gather a pile quickly, then read the pile properly</text>
+<text x="380.0" y="44" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="700" fill="#ece4cb" text-anchor="middle" >How the search works</text>
+<text x="380.0" y="72" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="400" fill="#a3b8ab" text-anchor="middle" >Find likely sections first, then sort them more carefully</text>
 <rect id="b1" x="200" y="100" width="360" height="44" rx="4" fill="#d0a647" stroke="#d0a647" stroke-width="1.5"/>
 <text x="380.0" y="127.6" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="400" fill="#23211a" text-anchor="middle" data-box="b1" >Your question</text>
 <marker id="md0a647" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d0a647"/></marker>
 <line x1="380" y1="148" x2="380" y2="170" stroke="#d0a647" stroke-width="2.5" marker-end="url(#md0a647)"/>
 <rect id="b2" x="40" y="174" width="680" height="70" rx="4" fill="#f1e9d2" stroke="#35564a" stroke-width="1.5"/>
-<text x="380.0" y="203.0" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#23211a" text-anchor="middle" data-box="b2" >The whole shelf</text>
-<text x="380.0" y="225.5" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="400" fill="#23211a" text-anchor="middle" data-box="b2" >documents cut into passages, one topic each</text>
+<text x="380.0" y="203.0" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#23211a" text-anchor="middle" data-box="b2" >All the documents</text>
+<text x="380.0" y="225.5" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="400" fill="#23211a" text-anchor="middle" data-box="b2" >split into short sections</text>
 <marker id="md0a647" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d0a647"/></marker>
 <line x1="380" y1="248" x2="380" y2="270" stroke="#d0a647" stroke-width="2.5" marker-end="url(#md0a647)"/>
 <rect id="b3" x="110" y="274" width="540" height="70" rx="4" fill="#f1e9d2" stroke="#35564a" stroke-width="1.5"/>
-<text x="380.0" y="303.0" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#23211a" text-anchor="middle" data-box="b3" >A quick sweep</text>
-<text x="380.0" y="325.5" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="400" fill="#23211a" text-anchor="middle" data-box="b3" >pull out the passages that seem to match</text>
+<text x="380.0" y="303.0" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#23211a" text-anchor="middle" data-box="b3" >First search</text>
+<text x="380.0" y="325.5" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="400" fill="#23211a" text-anchor="middle" data-box="b3" >picks the sections that look related</text>
 <marker id="md0a647" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d0a647"/></marker>
 <line x1="380" y1="348" x2="380" y2="370" stroke="#d0a647" stroke-width="2.5" marker-end="url(#md0a647)"/>
 <rect id="b4" x="180" y="374" width="400" height="70" rx="4" fill="#f1e9d2" stroke="#35564a" stroke-width="1.5"/>
-<text x="380.0" y="403.0" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#23211a" text-anchor="middle" data-box="b4" >A careful second read</text>
-<text x="380.0" y="425.5" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="400" fill="#23211a" text-anchor="middle" data-box="b4" >put the most useful ones on top</text>
+<text x="380.0" y="403.0" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#23211a" text-anchor="middle" data-box="b4" >Reranker</text>
+<text x="380.0" y="425.5" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="400" fill="#23211a" text-anchor="middle" data-box="b4" >puts the most relevant ones first</text>
 <marker id="md0a647" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d0a647"/></marker>
 <line x1="380" y1="448" x2="380" y2="470" stroke="#d0a647" stroke-width="2.5" marker-end="url(#md0a647)"/>
 <rect id="b5" x="212" y="474" width="56" height="44" rx="4" fill="#f1e9d2" stroke="#d0a647" stroke-width="2"/>
@@ -33,5 +33,5 @@
 <text x="450.0" y="501.6" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="400" fill="#23211a" text-anchor="middle" data-box="b8" >4</text>
 <rect id="b9" x="492" y="474" width="56" height="44" rx="4" fill="#f1e9d2" stroke="#d0a647" stroke-width="2"/>
 <text x="520.0" y="501.6" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="400" fill="#23211a" text-anchor="middle" data-box="b9" >5</text>
-<text x="380" y="545" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="400" fill="#a3b8ab" text-anchor="middle" >The top five. The test: is the passage that answers the question among them?</text>
+<text x="380" y="545" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="400" fill="#a3b8ab" text-anchor="middle" >The test: is the section with the answer in the top five?</text>
 </svg>

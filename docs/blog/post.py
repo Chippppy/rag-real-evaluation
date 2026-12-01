@@ -5,20 +5,20 @@ SUMMARY = "Chunking, hybrid search, reranking and query rewriting, added one at 
 META = "Nov 2026 · Python · Postgres · Retrieval"
 REPO = "rag-real-evaluation"
 BODY = """
-<h2>Start with a librarian</h2>
-<p>Before an AI model can answer questions about your documents, something has to find the right pages for it, much as a librarian would. This project improves that search one step at a time and checks whether the page holding the answer turns up.</p>
+<h2>What is RAG?</h2>
+<p>Before an AI model can answer questions about your documents, the relevant parts have to be found and given to it. This project improves that search one step at a time and checks whether the section with the answer is found.</p>
 <figure class="post-figure">
-    <img src="../assets/retrieval-explainer.svg" alt="Documents cut into passages, a quick sweep, a careful second read, and the five best passages kept" loading="lazy">
-    <figcaption>Gather a pile quickly, then read it properly.</figcaption>
+    <img src="../assets/retrieval-explainer.svg" alt="Documents split into sections, a first search, a reranker, and the top five sections" loading="lazy">
+    <figcaption>How the search works.</figcaption>
 </figure>
 
 <h2>The question</h2>
-<p>Retrieval-augmented generation has a long menu of improvements, and it is easy to add all of them and never learn which ones helped. I wanted to add them one at a time to the same corpus and the same questions, and measure each.</p>
+<p>There are many suggested ways to improve retrieval-augmented generation (RAG), and it is easy to add all of them without finding out which ones helped. I wanted to add them one at a time to the same corpus and the same questions, and measure each.</p>
 
-<h2>The setup</h2>
+<h2>How it works</h2>
 <p>The corpus is the <a href="https://modelcontextprotocol.io">Model Context Protocol</a> documentation: 37 documents. The evaluation set is 50 questions, each with the passage that answers it marked. A retrieved chunk counts if it holds at least half of that passage, so different ways of chunking can be compared fairly. Storage is Postgres with pgvector for embeddings and its built-in full-text search. All models run locally.</p>
 
-<h2>The ledger</h2>
+<h2>Results</h2>
 <figure class="post-figure">
     <img src="../assets/rag-ablation.png" alt="Line chart of recall and mean reciprocal rank as each change is added" loading="lazy">
     <figcaption>Each point adds one change to the one before. 50 questions.</figcaption>
@@ -31,13 +31,13 @@ BODY = """
     <tr><td>+ reranker</td><td>0.880</td><td>0.739</td><td>107 ms</td></tr>
     <tr><td>+ query rewriting</td><td>0.920</td><td>0.799</td><td>280 ms</td></tr>
 </table></div>
-<p>The reranker was the clear win. Adding full-text search went backwards: merged with embedding search it lowered recall within a 6,000-character budget from 0.80 to 0.68. Under the reranker those extra candidates may recover a little (recall@5 0.84 without them, 0.88 with), but 50 questions cannot establish that.</p>
+<p>The reranker helped the most. Adding full-text search made things worse: merged with embedding search it lowered recall within a 6,000-character budget from 0.80 to 0.68. Under the reranker those extra candidates may recover a little (recall@5 0.84 without them, 0.88 with), but 50 questions cannot establish that.</p>
 
-<h2>Lessons</h2>
-<p>"Hybrid search" is often presented as a free improvement. Here, a simple merge of a weak ranking with a stronger one dragged the stronger one down. Whether that holds elsewhere is an empirical question, which is the point of measuring.</p>
-<p>The other lesson was about the yardstick. The final pipeline failed three questions, and for each one a passage near the top did answer it, just not the one passage marked as correct. A single "correct" passage per question undercounts, which only showed up on reading the failures. The scores are reported as measured.</p>
+<h2>What I learned</h2>
+<p>"Hybrid search" is often presented as a free improvement. Here, simply merging a weaker set of results with a stronger one made the results worse. It may be different on other documents, so it is worth measuring.</p>
+<p>The test itself also matters. The final pipeline failed three questions, and for each one a passage near the top did answer it, just not the one passage marked as correct. A single "correct" passage per question undercounts, which only showed up on reading the failures. The scores are reported as measured.</p>
 <p><em>Disclosure:</em> this project was written with AI coding agents, including the 50 questions and their marked passages. Nobody has independently reviewed them.</p>
 
-<h2>Next</h2>
+<h2>What's next</h2>
 <p>Several acceptable passages per question, questions written by someone who has not read the documents, a larger corpus, tuned fusion weights, and scoring generated answers as well as retrieval.</p>
 """
