@@ -6,7 +6,10 @@ An AI model only knows what it learned in training. To answer questions about *y
 
 This project builds that search step and adds improvements one at a time. After each one, it checks the same fifty questions to see whether the section containing the answer is found.
 
-![Documents are split into sections, a first search picks likely ones, a reranker sorts them, and the top five are kept](docs/assets/retrieval-explainer.svg)
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/assets/retrieval-explainer-phone.svg">
+  <img alt="Documents are split into sections, a first search picks likely ones, a reranker sorts them, and the top five are kept" src="docs/assets/retrieval-explainer.svg">
+</picture>
 
 ## What helped
 

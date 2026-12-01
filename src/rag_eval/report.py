@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import textwrap
 from pathlib import Path
 from statistics import mean, median
 
@@ -68,23 +69,29 @@ def failures(steps: dict, questions: dict, step: str) -> str:
     return table(["Id", "Question", "Found in top 10", "Answer is in", "Top 3 results came from"], rows)
 
 
-def chart(steps: dict, path: Path) -> None:
+def chart(steps: dict, path: Path, narrow: bool = False) -> None:
+    """narrow draws the chart tall and thin, so its text stays readable on a phone."""
     names = [s.name for s in STEPS]
-    figure, axes = plt.subplots(figsize=(8, 4.2), dpi=160)
-    axes.set_title("Retrieval quality as changes are added", loc="left", color=INK, fontsize=12, pad=30)
+    figure, axes = plt.subplots(figsize=(4.4, 5.2) if narrow else (8, 4.4), dpi=200 if narrow else 160)
+    title = "Retrieval quality as changes are added"
+    axes.set_title(textwrap.fill(title, 30) if narrow else title, loc="left", color=INK,
+                   fontsize=12 if narrow else 14, pad=34)
     for colour, metric, label in zip(SERIES, ("recall@1", "recall@5", "mrr@10"),
                                      ("Recall@1", "Recall@5", "MRR@10"), strict=True):
         values = [mean(column(steps[n], metric)) for n in names]
         axes.plot(names, values, marker="o", markersize=7, linewidth=2, color=colour, label=label)
         axes.annotate(f"{values[-1]:.2f}", (len(names) - 1, values[-1]), xytext=(8, 0),
-                      textcoords="offset points", va="center", fontsize=9, color=INK)
+                      textcoords="offset points", va="center", fontsize=11, color=INK)
     axes.set_ylim(0, 1.05)
-    axes.margins(x=0.08)
-    axes.tick_params(colors=MUTED, labelsize=9, length=0)
+    axes.margins(x=0.1 if narrow else 0.08)
+    axes.tick_params(colors=MUTED, labelsize=11, length=0)
+    if narrow:
+        axes.tick_params(axis="x", labelrotation=35)
     axes.spines[["top", "right", "left"]].set_visible(False)
     axes.spines["bottom"].set_color(GRID)
     axes.grid(axis="y", color=GRID, linewidth=0.8)
-    axes.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=3, frameon=False, fontsize=9, labelcolor=MUTED)
+    axes.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=3, frameon=False, fontsize=11, labelcolor=MUTED,
+                columnspacing=1.0, handlelength=1.4)
     figure.tight_layout()
     figure.savefig(path)
     plt.close(figure)
@@ -102,6 +109,7 @@ def write_report(results: Path, root: Path) -> None:
     plots = root / "results/plots"
     plots.mkdir(parents=True, exist_ok=True)
     chart(steps, plots / "ablation.png")
+    chart(steps, plots / "ablation-phone.png", narrow=True)
 
     corpus = data["corpus"]
     sizes = ", ".join(f"{name}: {s['chunks']} chunks of {s['mean_characters']:,} characters on average"

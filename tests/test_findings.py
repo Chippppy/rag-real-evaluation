@@ -139,3 +139,15 @@ def test_every_figure_in_the_write_up_appears_in_the_published_results():
                         ("rerank", "reranker"), ("rewrite", "query rewriting")):
         row = f"{score(name, 'recall@5'):.3f}</td><td>{score(name, 'mrr@10'):.3f}</td><td>{milliseconds(name):.0f} ms"
         assert re.search(rf"{re.escape(label)}[^<]*</td><td>{row}", post), name
+
+
+def test_write_up_images_are_the_current_charts():
+    for asset, plot in [
+        ("rag-ablation", "ablation"),
+        ("rag-ablation-phone", "ablation-phone"),
+    ]:
+        assert (ROOT / f"docs/assets/{asset}.png").read_bytes() == (ROOT / f"results/plots/{plot}.png").read_bytes()
+    post = (ROOT / "docs/blog" / next((ROOT / "docs/blog").glob("*-Post.html")).name).read_text()
+    # favicon.png belongs to the website; every picture the post shows must be in this repository.
+    for name in re.findall(r'(?:src|srcset)="\.\./assets/([^"]+)"', post):
+        assert (ROOT / "docs/assets" / name).is_file(), name

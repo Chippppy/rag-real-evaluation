@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 640" width="400" height="640" role="img" aria-labelledby="t d">
+<title id="t">How the document search works</title>
+<desc id="d">Documents are split into sections. A first search picks likely ones, a reranker sorts them, and the top five are kept.</desc>
+<rect width="400" height="640" fill="#13261f"/>
+<text x="200.0" y="40" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700" fill="#ece4cb" text-anchor="middle" >How the search works</text>
+<text x="200.0" y="70" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="400" fill="#a3b8ab" text-anchor="middle" >Find likely sections first,</text>
+<text x="200.0" y="91.8" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="400" fill="#a3b8ab" text-anchor="middle" >then sort them more carefully</text>
+<rect id="b1" x="80" y="112" width="240" height="44" rx="4" fill="#d0a647" stroke="#d0a647" stroke-width="1.5"/>
+<text x="200.0" y="139.6" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="400" fill="#23211a" text-anchor="middle" data-box="b1" >Your question</text>
+<marker id="md0a647" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d0a647"/></marker>
+<line x1="200" y1="160" x2="200" y2="182" stroke="#d0a647" stroke-width="2.5" marker-end="url(#md0a647)"/>
+<rect id="b2" x="20" y="186" width="360" height="76" rx="4" fill="#f1e9d2" stroke="#35564a" stroke-width="1.5"/>
+<text x="200.0" y="218.0" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#23211a" text-anchor="middle" data-box="b2" >All the documents</text>
+<text x="200.0" y="240.5" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="400" fill="#23211a" text-anchor="middle" data-box="b2" >split into short sections</text>
+<marker id="md0a647" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d0a647"/></marker>
+<line x1="200" y1="266" x2="200" y2="288" stroke="#d0a647" stroke-width="2.5" marker-end="url(#md0a647)"/>
+<rect id="b3" x="40" y="292" width="320" height="76" rx="4" fill="#f1e9d2" stroke="#35564a" stroke-width="1.5"/>
+<text x="200.0" y="324.0" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#23211a" text-anchor="middle" data-box="b3" >First search</text>
+<text x="200.0" y="346.5" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="400" fill="#23211a" text-anchor="middle" data-box="b3" >picks related sections</text>
+<marker id="md0a647" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d0a647"/></marker>
+<line x1="200" y1="372" x2="200" y2="394" stroke="#d0a647" stroke-width="2.5" marker-end="url(#md0a647)"/>
+<rect id="b4" x="60" y="398" width="280" height="76" rx="4" fill="#f1e9d2" stroke="#35564a" stroke-width="1.5"/>
+<text x="200.0" y="430.0" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#23211a" text-anchor="middle" data-box="b4" >Reranker</text>
+<text x="200.0" y="452.5" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="400" fill="#23211a" text-anchor="middle" data-box="b4" >puts the best ones first</text>
+<marker id="md0a647" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d0a647"/></marker>
+<line x1="200" y1="478" x2="200" y2="500" stroke="#d0a647" stroke-width="2.5" marker-end="url(#md0a647)"/>
+<rect id="b5" x="46" y="504" width="52" height="44" rx="4" fill="#f1e9d2" stroke="#d0a647" stroke-width="2"/>
+<text x="72.0" y="531.6" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="400" fill="#23211a" text-anchor="middle" data-box="b5" >1</text>
+<rect id="b6" x="110" y="504" width="52" height="44" rx="4" fill="#f1e9d2" stroke="#d0a647" stroke-width="2"/>
+<text x="136.0" y="531.6" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="400" fill="#23211a" text-anchor="middle" data-box="b6" >2</text>
+<rect id="b7" x="174" y="504" width="52" height="44" rx="4" fill="#f1e9d2" stroke="#d0a647" stroke-width="2"/>
+<text x="200.0" y="531.6" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="400" fill="#23211a" text-anchor="middle" data-box="b7" >3</text>
+<rect id="b8" x="238" y="504" width="52" height="44" rx="4" fill="#f1e9d2" stroke="#d0a647" stroke-width="2"/>
+<text x="264.0" y="531.6" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="400" fill="#23211a" text-anchor="middle" data-box="b8" >4</text>
+<rect id="b9" x="302" y="504" width="52" height="44" rx="4" fill="#f1e9d2" stroke="#d0a647" stroke-width="2"/>
+<text x="328.0" y="531.6" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="400" fill="#23211a" text-anchor="middle" data-box="b9" >5</text>
+<text x="200.0" y="588" font-family="Georgia, 'Times New Roman', serif" font-size="14" font-weight="400" fill="#a3b8ab" text-anchor="middle" >The test: is the section with the</text>
+<text x="200.0" y="608.3" font-family="Georgia, 'Times New Roman', serif" font-size="14" font-weight="400" fill="#a3b8ab" text-anchor="middle" >answer in the top five?</text>
+</svg>
