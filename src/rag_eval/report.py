@@ -14,8 +14,11 @@ import matplotlib.pyplot as plt  # noqa: E402
 from .metrics import BUDGET, paired_interval  # noqa: E402
 from .retrieval import REFERENCES, STEPS  # noqa: E402
 
-INK, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
-SERIES = ["#257de0", "#f47230", "#00b894"]
+INK, MUTED, GRID = "#ece4cb", "#a3b8ab", "#2c4a3f"
+SERIES = ["#c4901f", "#2f9e8f", "#d9654c"]
+# Reading-room look: deep green and brass.
+plt.rcParams.update({"figure.facecolor": "#13261f", "axes.facecolor": "#13261f",
+                     "savefig.facecolor": "#13261f", "text.color": "#ece4cb", "font.family": "DejaVu Serif"})
 START, END = "<!-- results:start -->", "<!-- results:end -->"
 METRICS = ["recall@1", "recall@5", "recall@10", "mrr@10", "recall@budget"]
 HEADINGS = ["Recall@1", "Recall@5", "Recall@10", "MRR@10", f"Recall in {BUDGET:,} characters"]

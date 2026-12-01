@@ -1,14 +1,22 @@
 # RAG with Real Evaluation
 
+*Which improvements to document search actually earn their shelf space?*
+
+---
+
+## If you have never heard of RAG
+
+An AI model only knows what it was trained on. To answer questions about *your* documents, it first has to **find the right pages** and read them. That finding step is called retrieval, and the whole recipe is nicknamed RAG (retrieval-augmented generation). If the wrong page is fetched, the answer cannot be trusted, however clever the model.
+
+Think of a librarian. First the documents are sorted into passages. A quick sweep pulls out a pile that looks promising, then a slower, careful read puts the best ones on top. This project adds those improvements one at a time and checks, on the same fifty questions, whether the page holding the answer actually turns up.
+
+![Documents cut into passages, a quick sweep, a careful second read, and the five best passages kept](docs/assets/retrieval-explainer.svg)
+
+## What earned its place
+
 Retrieval over the Model Context Protocol documentation, measured one change at a time:
 better chunking, hybrid search, reranking and query rewriting, each scored on the same 50
 questions so that it is clear what actually helped.
-
-![The demo: rebuilding the report from the committed results, then a live search of the index](docs/assets/rag-eval-demo.gif)
-
-*Real command output, replayed at reading speed. The search runs the embedding and reranking models locally.*
-
-## Findings
 
 From [`results/main.json`](results/main.json). Every figure here is recalculated from that
 file by [`tests/test_findings.py`](tests/test_findings.py).
@@ -35,7 +43,31 @@ file by [`tests/test_findings.py`](tests/test_findings.py).
 With about fifteen comparisons and no correction for multiple testing, treat any single
 borderline result with caution.
 
-## Results
+## The shelf and the questions
+
+- **Corpus.** The MCP specification and guides, version 2025-11-25: 37 documents, copied at
+  a fixed commit with [attribution](corpus/NOTICE.md).
+- **Questions.** [50 questions](eval/questions.yaml), each tied to a quoted passage. A
+  retrieved chunk counts if it contains at least half of that passage, so different ways
+  of chunking are judged against the same target.
+
+## One improvement at a time
+
+| Step | Change |
+|---|---|
+| `baseline` | 1,200-character windows with overlap, embedding search |
+| `structure` | One chunk per heading section, prefixed with its heading trail |
+| `hybrid` | Adds Postgres full-text search, merged by reciprocal rank fusion |
+| `rerank` | Reorders the top 30 with a cross-encoder |
+| `rewrite` | Also searches with an LLM's rewording of the question |
+
+Two reference rows stand outside the sequence: full-text search alone, and reranking without
+full-text candidates (added after the first results).
+
+Longer chunks cover more text per result, which flatters recall at a fixed number of
+results. The report therefore also gives recall within a fixed budget of 6,000 characters.
+
+## The ledger
 
 <!-- results:start -->
 Run `main`: 50 questions over 37 documents (577,183 characters) on NVIDIA GeForce RTX 5090. fixed: 592 chunks of 1,162 characters on average, structure: 758 chunks of 819 characters on average. Raw per-question results: `results/main.json`.
@@ -79,7 +111,11 @@ Mean per-question difference with a 95% paired bootstrap interval. `**` marks in
 | q50 | How can I try out a server interactively without installing a testing tool? | 0% | docs/tools/inspector.md | docs/develop/build-with-agent-skills.md, docs/tools/inspector.md, docs/develop/build-server.md |
 <!-- results:end -->
 
-## Try it
+## Visit the reading room
+
+![The demo: rebuilding the report from the committed results, then a live search of the index](docs/assets/rag-eval-demo.gif)
+
+*Real command output, replayed at reading speed. The search runs the embedding and reranking models locally.*
 
 Requires [uv](https://docs.astral.sh/uv/) and Docker.
 
@@ -97,31 +133,7 @@ make measure RUN=mine
 uv run rag-eval search "how do I cancel a request?"     # query the index
 ```
 
-## Corpus and questions
-
-- **Corpus.** The MCP specification and guides, version 2025-11-25: 37 documents, copied at
-  a fixed commit with [attribution](corpus/NOTICE.md).
-- **Questions.** [50 questions](eval/questions.yaml), each tied to a quoted passage. A
-  retrieved chunk counts if it contains at least half of that passage, so different ways
-  of chunking are judged against the same target.
-
-## Pipeline
-
-| Step | Change |
-|---|---|
-| `baseline` | 1,200-character windows with overlap, embedding search |
-| `structure` | One chunk per heading section, prefixed with its heading trail |
-| `hybrid` | Adds Postgres full-text search, merged by reciprocal rank fusion |
-| `rerank` | Reorders the top 30 with a cross-encoder |
-| `rewrite` | Also searches with an LLM's rewording of the question |
-
-Two reference rows stand outside the sequence: full-text search alone, and reranking without
-full-text candidates (added after the first results).
-
-Longer chunks cover more text per result, which flatters recall at a fixed number of
-results. The report therefore also gives recall within a fixed budget of 6,000 characters.
-
-## Tenant isolation
+## Private shelves
 
 Rows carry a tenant, and Postgres row-level security limits a restricted role to public rows
 plus its own tenant's, for both search paths and for writes. [The tests](tests/test_database.py)
@@ -132,7 +144,7 @@ This protects against application queries that forget a filter. It does not prot
 a client that can choose its own tenant setting: the application must set it from an
 authenticated identity.
 
-## Limitations
+## The small print
 
 - One small corpus (about 577,000 characters) on one subject. Rankings may differ elsewhere.
 - The questions and gold passages were written by the AI coding agent that built the
@@ -142,6 +154,8 @@ authenticated identity.
 - Each question has one gold passage, although other passages may also answer it.
 - Retrieval only: no generated answers are evaluated.
 - Chunk sizes and fusion settings are common defaults, not tuned.
+
+---
 
 [Write-up](docs/blog/RagEvaluation-Post.html) · [Results](docs/results.md) ·
 [Architecture](docs/architecture.md) · [Threat model](docs/threat-model.md) · MIT licence.
