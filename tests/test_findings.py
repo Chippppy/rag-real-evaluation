@@ -56,6 +56,20 @@ def test_every_score_can_be_recalculated_from_the_retrieved_spans():
                 assert again["recall@budget"] == row["recall@budget"], (name, row["question"])
 
 
+def test_the_repeat_run_retrieved_the_same_passages():
+    repeat = json.loads((ROOT / "results/repeat.json").read_text())
+
+    def outcomes(data):
+        return {name: [{k: v for k, v in row.items() if k != "seconds"} for row in step["questions"]]
+                for name, step in data["steps"].items()}
+
+    assert outcomes(repeat) == outcomes(DATA)
+    assert repeat["questions"] == DATA["questions"] and repeat["models"] == DATA["models"]
+    assert repeat["environment"]["started"] != DATA["environment"]["started"]
+    assert repeat["environment"]["git_uncommitted_changes"] is False
+    says("retrieved the same passages in the same order, for every question and step")
+
+
 def test_reranking():
     says(f"recall@5 from {score('hybrid', 'recall@5'):.2f} to {score('rerank', 'recall@5'):.2f}")
     says(f"MRR@10 from {score('hybrid', 'mrr@10'):.3f} to {score('rerank', 'mrr@10'):.3f}")

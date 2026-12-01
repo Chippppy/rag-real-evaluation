@@ -4,6 +4,10 @@ Retrieval over the Model Context Protocol documentation, measured one change at 
 better chunking, hybrid search, reranking and query rewriting, each scored on the same 50
 questions so that it is clear what actually helped.
 
+![The demo: rebuilding the report from the committed results, then a live search of the index](docs/assets/rag-eval-demo.gif)
+
+*Real command output, replayed at reading speed. The search runs the embedding and reranking models locally.*
+
 ## Findings
 
 From [`results/main.json`](results/main.json). Every figure here is recalculated from that
@@ -24,7 +28,9 @@ file by [`tests/test_findings.py`](tests/test_findings.py).
 - **These scores are a floor.** The final pipeline "failed" three questions, and for all
   three a passage near the top does answer the question; it just is not the single passage
   marked as correct. The scores are left as measured.
-- Results were identical across two complete runs.
+- **The retrieval repeats.** A second complete run ([`results/repeat.json`](results/repeat.json))
+  retrieved the same passages in the same order, for every question and step. Timings differ
+  slightly between runs.
 
 With about fifteen comparisons and no correction for multiple testing, treat any single
 borderline result with caution.

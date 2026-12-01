@@ -28,7 +28,7 @@ BODY = """
 
 <h2>What I learned</h2>
 <p>"Hybrid search" is often presented as a free improvement. Here, a simple merge of a weak ranking with a stronger one dragged the stronger one down. Whether that holds elsewhere is an empirical question, which is the point of measuring.</p>
-<p>The other lesson was about the yardstick. The final pipeline failed three questions, and for each one a passage near the top did answer it, just not the one passage I had marked. A single "correct" passage per question undercounts, which only showed up on reading the failures. The scores are reported as measured.</p>
+<p>The other lesson was about the yardstick. The final pipeline failed three questions, and for each one a passage near the top did answer it, just not the one passage marked as correct. A single "correct" passage per question undercounts, which only showed up on reading the failures. The scores are reported as measured.</p>
 <p><em>Disclosure:</em> this project was written with AI coding agents, including the 50 questions and their marked passages. Nobody has independently reviewed them.</p>
 
 <h2>What I'd improve next</h2>
