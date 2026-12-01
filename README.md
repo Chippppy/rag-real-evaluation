@@ -113,9 +113,9 @@ Mean per-question difference with a 95% paired bootstrap interval. `**` marks in
 
 ## Visit the reading room
 
-![The demo: rebuilding the report from the committed results, then a live search of the index](docs/assets/rag-eval-demo.gif)
+![The demo: how often the right passage turned up after each improvement, then a live search showing the five best passages](docs/assets/rag-eval-demo.gif)
 
-*Real command output, replayed at reading speed. The search runs the embedding and reranking models locally.*
+*Recorded from real commands; the charts and tables are drawn from what they produced. The search runs the embedding and reranking models locally.*
 
 Requires [uv](https://docs.astral.sh/uv/) and Docker.
 
