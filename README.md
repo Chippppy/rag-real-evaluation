@@ -156,6 +156,6 @@ authenticated identity.
 
 ---
 
-[Write-up](docs/blog/RagEvaluation-Post.html) · [Results](docs/results.md) ·
+[Write-up](https://harrychipman.com/posts/RagEvaluation-Post.html) · [Results](docs/results.md) ·
 [Architecture](docs/architecture.md) · [Threat model](docs/threat-model.md) · MIT licence.
 Corpus under its own [licence](corpus/LICENSE).
